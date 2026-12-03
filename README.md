@@ -21,9 +21,9 @@ I maintain DataInsightKit as a Python portfolio project. The repository covers C
 
 Load the bundled Online Shoppers sample, filter the column profiles, and export the profile as JSON.
 
-[Watch the 13-second captioned walkthrough](https://raw.githubusercontent.com/Khushx11/datainsightkit-python/main/docs/demo/walkthrough.mp4)
+[Watch the 13-second captioned walkthrough](https://raw.githubusercontent.com/Khushx11/DataInsightKit/main/docs/demo/walkthrough.mp4)
 
-[![DataInsightKit comparing purchase conversion for the Online Shoppers sample](docs/demo/preview.png)](https://raw.githubusercontent.com/Khushx11/datainsightkit-python/main/docs/demo/walkthrough.mp4)
+[![DataInsightKit comparing purchase conversion for the Online Shoppers sample](docs/demo/preview.png)](https://raw.githubusercontent.com/Khushx11/DataInsightKit/main/docs/demo/walkthrough.mp4)
 
 After installing the package with `python -m pip install .`, start it with:
 
@@ -79,7 +79,7 @@ Measured on the hosted Ubuntu runner with Python 3.13, using six numeric and two
 | 1,000 | 0.0823 s | 12,152 rows/s | 0.25 MiB |
 | 5,000 | 0.4481 s | 11,157 rows/s | 1.28 MiB |
 
-[View the passing benchmark run](https://github.com/Khushx11/datainsightkit-python/actions/runs/45381238560). Results depend on hardware, file structure and numeric-column count. `tracemalloc` does **not** include memory allocated before benchmarking (including the input rows) or the complete process RSS. These results are not production throughput guarantees.
+[View the passing benchmark run](https://github.com/Khushx11/DataInsightKit/actions/runs/45381238560). Results depend on hardware, file structure and numeric-column count. `tracemalloc` does **not** include memory allocated before benchmarking (including the input rows) or the complete process RSS. These results are not production throughput guarantees.
 
 Every pull request also executes the benchmark in GitHub Actions and uploads a JSON benchmark artifact. Use the generated JSON alongside the runner type and Python version when comparing performance across revisions. Memory reflects Python-tracked allocations through `tracemalloc`, **not** full operating-system resident memory.
 

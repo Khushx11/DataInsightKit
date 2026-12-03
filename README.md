@@ -52,6 +52,15 @@ The profiler handles a single in-memory UTF-8 CSV with a header. It infers a num
 
 Khush Bhavin Maru · Adelaide University (Australia) MAAIM portfolio. Codex assisted with implementation and documentation.
 
+## Follow the data through the code
+
+| Stage | Implementation |
+| --- | --- |
+| Load CSV rows and infer types | [Ingest](datainsightkit/ingest.py) and [value parsing](datainsightkit/values.py) |
+| Compute quality and statistical summaries | [Profile assembly](datainsightkit/profile.py), [quality checks](datainsightkit/quality.py) and [associations](datainsightkit/associations.py) |
+| Inspect or export the profile | [Browser server](datainsightkit/web.py), [CLI](datainsightkit/cli.py), [HTML](datainsightkit/export_html.py) and [JSON](datainsightkit/export_json.py) |
+| Check behaviour and measure throughput | [Tests](tests/) and [benchmark driver](benchmarks/profile_throughput.py) |
+
 ## E-commerce case study
 
 The browser demo profiles **12,330 observed shopping sessions** across 17 features and a purchase outcome. It reports **1,908 purchases (15.5%)**, including **24.9% of 1,694 new visitors** and **13.9% of 10,551 returning visitors**. These are descriptive rates. The **125 identical rows** are repeated observed feature-and-outcome vectors. They do not establish duplicate customers or sessions.

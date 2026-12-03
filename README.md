@@ -50,7 +50,7 @@ The report includes column types, missing counts, category frequencies, numeric 
 
 The profiler handles a single in-memory UTF-8 CSV with a header. It infers a numeric type only when every non-missing value parses as a finite number. Use caution with number-like IDs and with the missing markers `NA`, `N/A`, `null` and `none`, which some datasets use as categories. Reports can contain frequent source values, so review them before sharing.
 
-Khush Bhavin Maru · Adelaide University MAAIM portfolio. Codex assisted with implementation and documentation.
+Khush Bhavin Maru · Adelaide University (Australia) MAAIM portfolio. Codex assisted with implementation and documentation.
 
 ## E-commerce case study
 

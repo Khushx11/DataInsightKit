@@ -31,7 +31,7 @@ The repository is therefore retained as a development snapshot, not a production
 
 1. Consolidate the code under a proper Python package directory and resolve imports.
 2. Remove or implement missing export, formatting and model definitions.
-3. Declare and constrain dependencies (including pandas, NumPy, SciPy, scikit-learn, TextBlob, and OpenAI SDK components where used).
+3. Declare and constrain dependencies (including pandas, NumPy, SciPy, scikit-learn, TextBlob and dependencies for the optional narrative module).
 4. Add fixtures and unit tests for empty, missing and mixed-type data.
 5. Establish a reproducible example from a publicly redistributable dataset.
 

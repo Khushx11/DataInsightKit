@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataInsightKit · Khush Bhavin Maru</title><link rel="stylesheet" href="site.css"></head>
+<body><main data-project="DataInsightKit"><header>
+<p class="eyebrow">Data profiling · Browser demo</p><h1>DataInsightKit</h1>
+<p class="intro">Inspect missing fields, repeated rows and numeric ranges before analysing a CSV.</p><a href="https://github.com/Khushx11/DataInsightKit">View the GitHub repository</a>
+</header>
+<section class="panel"><h2>Profile a CSV in this browser</h2>
+<p>Paste a CSV or load the synthetic example. The browser processes the input locally.</p>
+<label for="csv">CSV data</label><textarea id="csv" maxlength="1000000" spellcheck="false"></textarea>
+<button type="button" id="load-example">Load example</button>
+<button type="button" id="run-profile">Profile CSV</button>
+<p id="profile-status" role="status">A profile will appear here when you run the demo.</p>
+<div class="scroll" role="region" aria-label="Column profile" tabindex="0"><table><thead><tr>
+<th>Column</th><th>Missing</th><th>Distinct</th><th>Numeric range</th>
+</tr></thead><tbody id="profile-data"></tbody></table></div></section>
+<script src="profiler.js" defer></script>
+<section class="panel"><h2>Evidence and reproduction</h2>
+<p>The public repository records CLI performance and profiling workloads for two input sizes.</p><ul><li><a href="https://github.com/Khushx11/DataInsightKit#profiling-benchmark">Source, setup and benchmark</a></li></ul></section>
+<footer><a href="https://github.com/Khushx11">Khush Bhavin Maru</a></footer></main></body></html>

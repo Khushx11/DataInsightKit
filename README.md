@@ -1,7 +1,7 @@
 # DataInsightKit
 
 <!-- hosted-project-site -->
-[Open the browser CSV demo](https://khushx11.github.io/DataInsightKit/) · GitHub Pages
+[Open the browser CSV demo](https://khushx11-data-insight-kit.vercel.app/) · Vercel
 <!-- /hosted-project-site -->
 
 A local CSV profiler for the first pass over unfamiliar tabular data. It answers four questions before modelling. Which fields are incomplete? Are rows repeated? What do the numeric distributions look like? Which fields move together?

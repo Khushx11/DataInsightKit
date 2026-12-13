@@ -5,6 +5,17 @@ let activeDataset;
 let source = 'Pasted CSV';
 const percent = new Intl.NumberFormat(undefined, {style:'percent', maximumFractionDigits:1});
 let request = 0;
+let pendingRequest;
+
+function invalidateReport() {
+  ++request;
+  pendingRequest?.abort();
+  report = activeDataset = undefined;
+  for (const id of ['overview','details','links','download','jump','column-detail','case-study']) $(id).hidden = true;
+  $('download').disabled = true;
+  $('source').textContent = 'No current report.';
+  $('status').classList.remove('error');
+}
 const displayNumber = new Intl.NumberFormat(undefined, {maximumFractionDigits: 3});
 const format = value => typeof value === 'number' ? displayNumber.format(value) : value;
 const edgeFormat = new Intl.NumberFormat(undefined, {maximumSignificantDigits: 12});
@@ -128,16 +139,24 @@ function render(value, dataset, selectedColumn) {
   if (selectedColumn) inspectColumn(selectedColumn, value.columns[selectedColumn]);
 }
 async function profile(dataset = null, selectedColumn = null) {
+  if (!selectedColumn) invalidateReport();
+  pendingRequest?.abort();
+  pendingRequest = new AbortController();
+  const signal = pendingRequest.signal;
   const current = ++request;
+  $('download').disabled = true;
   const status = $('status');
   status.textContent = 'Analysing…';
   status.classList.remove('error');
   try {
+    if (dataset && new Blob([dataset.csv]).size > 2 * 1024 * 1024)
+      throw Error('CSV exceeds the 2 MiB limit.');
     const response = dataset ? await fetch('/api/profile', {
-      method:'POST', headers:{'Content-Type':'application/json'},
+      signal, method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({csv:dataset.csv, categorical:dataset.categorical})
-    }) : await fetch('/api/sample.json');
-    const value = await response.json();
+    }) : await fetch('/api/sample.json', {signal});
+    if (response.status === 413) throw Error('Request too large. Try a smaller CSV.');
+    const value = await response.json().catch(() => { throw Error('The profiler did not respond with a report. Please retry.'); });
     if (current !== request) return false;
     if (!response.ok) throw new Error(value.error);
     render(value, dataset, selectedColumn);
@@ -145,18 +164,28 @@ async function profile(dataset = null, selectedColumn = null) {
     return true;
   } catch (error) {
     if (current !== request) return false;
-    status.textContent = error.message;
+    if (!selectedColumn) invalidateReport();
+    status.textContent = error.message || 'Analysis failed. Please retry.';
     status.classList.add('error');
     return false;
+  } finally {
+    if (current === request) $('download').disabled = !report;
   }
 }
 $('profile').addEventListener('submit', event => { event.preventDefault(); profile({csv:$('csv').value, name:source, categorical:[]}); });
-$('csv').addEventListener('input', () => { source = 'Pasted CSV'; $('file').value = ''; });
+$('csv').addEventListener('input', () => { invalidateReport();
+  source = 'Pasted CSV'; $('file').value = '';
+  $('status').textContent = 'Profile the edited CSV to enable export.'; });
 $('filter').addEventListener('input', renderColumns);
 $('sample').addEventListener('click', () => profile());
 $('file').addEventListener('change', async () => {
   const file = $('file').files[0];
   if (!file) return;
+  invalidateReport();
+  $('file').value = '';
+  $('csv').value = '';
+  source = 'Pasted CSV';
+  $('status').textContent = 'Reading CSV…';
   if (file.size > 2 * 1024 * 1024) { $('status').textContent = 'That file is larger than 2 MiB.'; return; }
   const read = ++request;
   try {
@@ -172,9 +201,12 @@ $('file').addEventListener('change', async () => {
   }
 });
 $('download').addEventListener('click', () => {
+  if (!report || $('download').disabled) return;
   const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type:'application/json'}));
   const link = Object.assign(document.createElement('a'), {href:url, download:'csv-profile.json'});
+  document.body.append(link);
   link.click();
+  link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 

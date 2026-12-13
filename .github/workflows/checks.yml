@@ -17,6 +17,7 @@ jobs:
       - run: datainsightkit examples/weekly_orders.csv --output /tmp/profile.html
       - run: python -m pip install playwright==1.56.0
         if: matrix.python == '3.13'
+      - run: node --test tests/report_state.cjs
       - run: python tests/browser_smoke.py
         if: matrix.python == '3.13'
   benchmark:

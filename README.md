@@ -2,6 +2,8 @@
 
 <!-- hosted-project-site -->
 [Open the hosted app](https://khushx11-data-insight-kit.vercel.app/) · Live CSV profiler
+
+The hosted profiler sends CSV data to the server. Use the local installation below for private files. The Vercel entry point is <code>api/profile.py</code>.
 <!-- /hosted-project-site -->
 
 A local CSV profiler for the first pass over unfamiliar tabular data. It answers four questions before modelling. Which fields are incomplete? Are rows repeated? What do the numeric distributions look like? Which fields move together?
